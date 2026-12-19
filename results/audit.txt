@@ -1,0 +1,2 @@
+results/pilot: verified 4500 candidates, 2100 valid, 12600 teaching-version checks
+results/full: verified 48000 candidates, 28776 valid, 172656 teaching-version checks

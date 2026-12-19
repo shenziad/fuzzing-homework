@@ -1,0 +1,22 @@
+test_chain (extension.test_extension.MeasurementTests.test_chain) ... ok
+test_coding (extension.test_extension.MeasurementTests.test_coding) ... ok
+test_depth_uses_latest_definition (extension.test_extension.MeasurementTests.test_depth_uses_latest_definition) ... ok
+test_entropy (extension.test_extension.MeasurementTests.test_entropy) ... ok
+test_pairs (extension.test_extension.MeasurementTests.test_pairs) ... ok
+test_rename_only (extension.test_extension.MeasurementTests.test_rename_only) ... ok
+test_hand_calculated (tests.test_core.Interpreter.test_hand_calculated) ... ok
+test_rejected (tests.test_core.Interpreter.test_rejected) ... ok
+test_roundtrip (tests.test_core.Interpreter.test_roundtrip) ... ok
+test_demo (tests.test_core.Optimizer.test_demo) ... ok
+test_isolated_rules (tests.test_core.Optimizer.test_isolated_rules) ... ok
+test_oracle (tests.test_core.Optimizer.test_oracle) ... ok
+test_probes (tests.test_core.Optimizer.test_probes) ... ok
+test_archived_witnesses (tests.test_regression.Regression.test_archived_witnesses) ... ok
+test_cse_redefinition (tests.test_regression.Regression.test_cse_redefinition) ... ok
+test_repeated_definition_boundaries (tests.test_regression.Regression.test_repeated_definition_boundaries) ... ok
+test_sampling_and_probes (tests.test_regression.Regression.test_sampling_and_probes) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.100s
+
+OK

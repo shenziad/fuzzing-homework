@@ -1,0 +1,2111 @@
+[
+  {
+    "method": "A",
+    "seed": 8100,
+    "index": 180,
+    "src": "a = x\nf = 2\ne = -1 + a\nd = 1\nc = d - a\nreturn 2147483647 - 5",
+    "mutant": "M1",
+    "seconds": 0.033553033,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2147483642,
+    "actual": -2147483642,
+    "after": "return -2147483642"
+  },
+  {
+    "method": "A",
+    "seed": 8100,
+    "index": 587,
+    "src": "e = 2 + 5\ne = y * 5\na = 2147483647\nf = a - e\nd = 2147483647 + f\nreturn 1 - f",
+    "mutant": "M2",
+    "seconds": 0.099422265,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -2147483646,
+    "actual": -2147483639,
+    "after": "return -2147483639"
+  },
+  {
+    "method": "B",
+    "seed": 8100,
+    "index": 5,
+    "src": "a = 2147483647 * 1\nb = a - 2\nreturn x + b",
+    "mutant": "M1",
+    "seconds": 0.001625856,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2147483645,
+    "actual": -2147483645,
+    "after": "return x + -2147483645"
+  },
+  {
+    "method": "B",
+    "seed": 8100,
+    "index": 19,
+    "src": "a = y + 3\nb = x - 1\nc = b * 0\nb = x - 1\nreturn b",
+    "mutant": "M5",
+    "seconds": 0.012159804,
+    "kind": "invalid_output",
+    "reason": "undefined b",
+    "after": "b = b\nreturn b"
+  },
+  {
+    "method": "B",
+    "seed": 8100,
+    "index": 89,
+    "src": "a = x + y\nb = a * 1\na = a + x\nreturn a - b",
+    "mutant": "M6",
+    "seconds": 0.039542991,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": 0,
+    "after": "return 0"
+  },
+  {
+    "method": "B",
+    "seed": 8100,
+    "index": 605,
+    "src": "a = y * 3\nb = x - x\nb = x - 1\nreturn b",
+    "mutant": "M2",
+    "seconds": 0.30885265,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -1,
+    "actual": 0,
+    "after": "return 0"
+  },
+  {
+    "method": "C",
+    "seed": 8100,
+    "index": 7,
+    "src": "b = x\na = y + 1\nc = b * 1\nf = 3 - 0\nc = y\na = y * y\nd = -1 * a\nc = f - 5\nd = c - c\nreturn c - 0",
+    "mutant": "M1",
+    "seconds": 0.014013779,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -2,
+    "actual": -8,
+    "after": "return -8"
+  },
+  {
+    "method": "C",
+    "seed": 8100,
+    "index": 11,
+    "src": "d = 5 * x\nd = x * x\nd = y + d\na = x * y\ne = d\na = 2147483647 + 0\na = e - 3\nb = 3\nb = b * -1\nf = 1 * b\nreturn 1 * a",
+    "mutant": "M2",
+    "seconds": 0.023836291,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -3,
+    "actual": 2147483647,
+    "after": "return 2147483647"
+  },
+  {
+    "method": "C",
+    "seed": 8100,
+    "index": 11,
+    "src": "d = 5 * x\nd = x * x\nd = y + d\na = x * y\ne = d\na = 2147483647 + 0\na = e - 3\nb = 3\nb = b * -1\nf = 1 * b\nreturn 1 * a",
+    "mutant": "M5",
+    "seconds": 0.024644079,
+    "kind": "invalid_output",
+    "reason": "undefined d",
+    "after": "d = y + d\na = d - 3\nreturn a"
+  },
+  {
+    "method": "C",
+    "seed": 8100,
+    "index": 43,
+    "src": "c = x + x\nf = 2147483647 * y\ne = f\na = e * -2147483648\na = 1 - -1\nd = 5 - e\na = a + e\nd = e\nc = e + c\nf = a - y\nb = x + c\ne = x\nreturn d",
+    "mutant": "M6",
+    "seconds": 0.08004241,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 0,
+    "actual": 2,
+    "after": "f = 2147483647 * y\na = 2 + f\nf = a - y\nreturn f"
+  },
+  {
+    "method": "C",
+    "seed": 8100,
+    "index": 97,
+    "src": "d = 3 + y\nc = y\ne = c\nd = 3 - e\nb = x + c\nb = 0 - e\na = b + e\ne = 2 - d\nf = y + y\ne = e + 5\ne = 2147483647 * 1\nd = 3\nreturn c * a",
+    "mutant": "M3",
+    "seconds": 0.183973198,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 0,
+    "actual": 2,
+    "after": "a = y + y\nreturn y * a"
+  },
+  {
+    "method": "D",
+    "seed": 8100,
+    "index": 2,
+    "src": "e = x - y\nd = e\na = d\ne = y - x\nreturn a - e",
+    "mutant": "M6",
+    "seconds": 0.003710664,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 4,
+    "actual": 0,
+    "after": "return 0"
+  },
+  {
+    "method": "D",
+    "seed": 8100,
+    "index": 4,
+    "src": "e = x - x\ne = y + y\nc = x * y\nd = c + y\nc = c * x\nd = y + c\nreturn c",
+    "mutant": "M5",
+    "seconds": 0.006870153,
+    "kind": "invalid_output",
+    "reason": "undefined c",
+    "after": "c = c * x\nreturn c"
+  },
+  {
+    "method": "D",
+    "seed": 8100,
+    "index": 5,
+    "src": "e = y\ne = x\nf = 2147483647\na = f - x\nf = x - y\nd = a - f\nreturn d + 1",
+    "mutant": "M2",
+    "seconds": 0.008281846,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -2147483648,
+    "actual": 1,
+    "after": "a = 2147483647 - x\nd = a - 2147483647\nreturn d + 1"
+  },
+  {
+    "method": "D",
+    "seed": 8100,
+    "index": 7,
+    "src": "a = 3 - 2\ne = a + 5\nd = e\nreturn d + 1",
+    "mutant": "M1",
+    "seconds": 0.013047774,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 7,
+    "actual": 5,
+    "after": "return 5"
+  },
+  {
+    "method": "D",
+    "seed": 8100,
+    "index": 10,
+    "src": "c = y * x\nf = x * 2\nd = c - f\nf = x * y\nb = c - f\nreturn d * b",
+    "mutant": "M4",
+    "seconds": 0.018914079,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 0,
+    "actual": 9,
+    "after": "c = y * x\nf = x * 2\nd = c - f\nreturn d * d"
+  },
+  {
+    "method": "D",
+    "seed": 8100,
+    "index": 24,
+    "src": "d = 0\nc = d * y\nd = y * x\na = c - d\nreturn a - y",
+    "mutant": "M3",
+    "seconds": 0.044699323,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 2,
+    "actual": 0,
+    "after": "d = y * x\nreturn d - y"
+  },
+  {
+    "method": "B",
+    "seed": 8101,
+    "index": 12,
+    "src": "a = 2147483647 + 1\nb = a - 2\nreturn 1 + b",
+    "mutant": "M1",
+    "seconds": 0.015407147,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2147483647,
+    "actual": -2147483645,
+    "after": "return -2147483645"
+  },
+  {
+    "method": "B",
+    "seed": 8101,
+    "index": 13,
+    "src": "a = x * y\nb = a + 1\na = a + x\nreturn a - 2",
+    "mutant": "M5",
+    "seconds": 0.017228371,
+    "kind": "invalid_output",
+    "reason": "undefined a",
+    "after": "a = a + x\nreturn a - 2"
+  },
+  {
+    "method": "B",
+    "seed": 8101,
+    "index": 38,
+    "src": "a = x * y\nb = a * 1\na = a + x\na = a + x\nreturn a - b",
+    "mutant": "M6",
+    "seconds": 0.031096957,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 2,
+    "actual": 0,
+    "after": "return 0"
+  },
+  {
+    "method": "B",
+    "seed": 8101,
+    "index": 124,
+    "src": "c = 0 * y\na = x + 0\nb = a\nc = 0 * y\nc = 0 - y\nreturn c",
+    "mutant": "M2",
+    "seconds": 0.079282111,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": 0,
+    "after": "return 0"
+  },
+  {
+    "method": "B",
+    "seed": 8101,
+    "index": 124,
+    "src": "c = 0 * y\na = x + 0\nb = a\nc = 0 * y\nc = 0 - y\nreturn c",
+    "mutant": "M3",
+    "seconds": 0.079412406,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": -1,
+    "after": "return y"
+  },
+  {
+    "method": "C",
+    "seed": 8101,
+    "index": 5,
+    "src": "d = 3 + 0\nd = 0 * x\nf = y * x\nb = x - 2\nc = b - y\ne = d - b\nf = d * 5\nd = c\nc = y - -1\nb = c\nf = 1 - f\nreturn e - x",
+    "mutant": "M3",
+    "seconds": 0.008989516,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2,
+    "actual": -2,
+    "after": "b = x - 2\ne = b\nreturn e - x"
+  },
+  {
+    "method": "C",
+    "seed": 8101,
+    "index": 6,
+    "src": "e = 1 * x\ne = 3\nd = 0\nd = 0 - d\nd = 2147483647 * 2147483647\nb = x * d\ne = y + 3\nc = d * 1\ne = 0 * 3\nb = -1\nb = d\nreturn e - c",
+    "mutant": "M1",
+    "seconds": 0.010834354,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -1,
+    "actual": 1,
+    "after": "return 1"
+  },
+  {
+    "method": "C",
+    "seed": 8101,
+    "index": 7,
+    "src": "e = x * y\ne = -1 - e\nc = e * y\nc = c + e\nreturn 0 - e",
+    "mutant": "M5",
+    "seconds": 0.013158933,
+    "kind": "invalid_output",
+    "reason": "undefined e",
+    "after": "e = -1 - e\nreturn 0 - e"
+  },
+  {
+    "method": "C",
+    "seed": 8101,
+    "index": 66,
+    "src": "b = 2147483647\nb = x + y\nd = y - 5\ne = x - b\nd = 2 + b\nb = e\nb = y - b\nreturn e",
+    "mutant": "M2",
+    "seconds": 0.103052258,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 0,
+    "actual": -2147483647,
+    "after": "e = x - 2147483647\nreturn e"
+  },
+  {
+    "method": "C",
+    "seed": 8101,
+    "index": 126,
+    "src": "b = y\nf = y - x\na = f\nb = x * b\nd = x * x\nf = 3 * 1\nc = 0\nb = 3 * 2\nreturn 5 * a",
+    "mutant": "M6",
+    "seconds": 0.201416264,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 0,
+    "actual": 15,
+    "after": "f = 3\nreturn 5 * f"
+  },
+  {
+    "method": "C",
+    "seed": 8101,
+    "index": 160,
+    "src": "f = y + x\na = x + f\nf = y - a\ne = f * 5\nd = a\na = a * 2\nreturn y - a",
+    "mutant": "M4",
+    "seconds": 0.249276257,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": -3,
+    "actual": -2,
+    "after": "f = y + x\na = x + f\nf = y - a\nreturn f"
+  },
+  {
+    "method": "D",
+    "seed": 8101,
+    "index": 2,
+    "src": "c = y + 1\nc = x * y\nd = y - x\nf = d * x\nd = d - y\nf = x + d\nreturn d",
+    "mutant": "M5",
+    "seconds": 0.003835449,
+    "kind": "invalid_output",
+    "reason": "undefined d",
+    "after": "d = d - y\nreturn d"
+  },
+  {
+    "method": "D",
+    "seed": 8101,
+    "index": 3,
+    "src": "a = 0 + x\na = 2 + y\nd = 0 - y\nf = d * 1\nreturn f",
+    "mutant": "M3",
+    "seconds": 0.005360045,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": -1,
+    "after": "return y"
+  },
+  {
+    "method": "D",
+    "seed": 8101,
+    "index": 6,
+    "src": "d = -2147483648 - y\nd = y * 1\nb = x * y\nf = b\na = f\nb = y + x\nc = a - b\nreturn c + y",
+    "mutant": "M6",
+    "seconds": 0.013619248,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": -2,
+    "actual": -1,
+    "after": "return y"
+  },
+  {
+    "method": "D",
+    "seed": 8101,
+    "index": 8,
+    "src": "c = y * x\nf = c\na = f\nd = a - c\nreturn d - 1",
+    "mutant": "M1",
+    "seconds": 0.01722778,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -1,
+    "actual": 1,
+    "after": "return 1"
+  },
+  {
+    "method": "D",
+    "seed": 8101,
+    "index": 15,
+    "src": "f = 0 * 3\nf = x\nc = 1\nd = c - x\nc = x * y\na = d - c\nreturn a - y",
+    "mutant": "M2",
+    "seconds": 0.031421848,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 1,
+    "actual": 0,
+    "after": "d = 1 - x\na = d - 1\nreturn a - y"
+  },
+  {
+    "method": "D",
+    "seed": 8101,
+    "index": 20,
+    "src": "f = x + x\nf = y * y\nb = y + x\na = x - 2\ne = b - a\na = x - y\nd = b - a\nc = e * d\nreturn c * x",
+    "mutant": "M4",
+    "seconds": 0.042196309,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": -2,
+    "actual": 1,
+    "after": "b = y + x\na = x - 2\ne = b - a\nc = e * e\nreturn c * x"
+  },
+  {
+    "method": "A",
+    "seed": 8101,
+    "index": 8,
+    "src": "d = y\nd = 3 + y\na = 0 + -1\nf = a\ne = -2147483648 * 1\nc = 2147483647\ne = d + x\nreturn 2 - e",
+    "mutant": "M2",
+    "seconds": 0.003103613,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -1,
+    "actual": -2147483646,
+    "after": "return -2147483646"
+  },
+  {
+    "method": "A",
+    "seed": 8101,
+    "index": 455,
+    "src": "c = y * 1\nreturn -2147483648 - 2147483647",
+    "mutant": "M1",
+    "seconds": 0.076684329,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 1,
+    "actual": -1,
+    "after": "return -1"
+  },
+  {
+    "method": "A",
+    "seed": 8101,
+    "index": 920,
+    "src": "f = x\nd = -2147483648 - x\nf = -1 * 2\nd = d + f\nreturn 0 - y",
+    "mutant": "M3",
+    "seconds": 0.162203503,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": -1,
+    "after": "return y"
+  },
+  {
+    "method": "C",
+    "seed": 8102,
+    "index": 1,
+    "src": "e = 1\nc = x\nb = y + x\nd = e\na = e\nd = e * c\nb = e\na = -1 * d\nb = -2147483648 - y\nreturn a - -2147483648",
+    "mutant": "M2",
+    "seconds": 0.001900222,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -2147483648,
+    "actual": -2147483647,
+    "after": "return -2147483647"
+  },
+  {
+    "method": "C",
+    "seed": 8102,
+    "index": 12,
+    "src": "c = y - x\nd = 2 + c\nf = x\nf = -2147483648 - c\nd = d * x\na = c\nb = 2 + d\na = f - f\ne = y * y\nreturn b + f",
+    "mutant": "M5",
+    "seconds": 0.0212073,
+    "kind": "invalid_output",
+    "reason": "undefined d",
+    "after": "c = y - x\nf = -2147483648 - c\nd = d * x\nb = 2 + d\nreturn b + f"
+  },
+  {
+    "method": "C",
+    "seed": 8102,
+    "index": 23,
+    "src": "b = y - y\na = 2147483647 - 5\nc = x - 2\na = 3 * 2147483647\nreturn 2 - b",
+    "mutant": "M1",
+    "seconds": 0.035801359,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2,
+    "actual": -2,
+    "after": "return -2"
+  },
+  {
+    "method": "C",
+    "seed": 8102,
+    "index": 25,
+    "src": "c = x - y\nd = x * c\na = x - 5\nd = y + x\na = 2 - 1\ne = c\nd = c\nd = -1\nd = d * y\nc = 2147483647\nd = c * 2147483647\nreturn e * e",
+    "mutant": "M6",
+    "seconds": 0.040299123,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 0,
+    "actual": 1,
+    "after": "c = 2147483647\nreturn c * c"
+  },
+  {
+    "method": "C",
+    "seed": 8102,
+    "index": 47,
+    "src": "e = x - x\nf = x\na = 0 + f\nc = 2147483647 * 5\ne = 2 - -1\ne = e - 3\nf = e - y\nreturn f + x",
+    "mutant": "M3",
+    "seconds": 0.070869721,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 2,
+    "actual": 0,
+    "after": "return y + x"
+  },
+  {
+    "method": "D",
+    "seed": 8102,
+    "index": 3,
+    "src": "d = y - x\na = d - x\nd = d - y\na = x - d\nreturn d",
+    "mutant": "M5",
+    "seconds": 0.00678921,
+    "kind": "invalid_output",
+    "reason": "undefined d",
+    "after": "d = d - y\nreturn d"
+  },
+  {
+    "method": "D",
+    "seed": 8102,
+    "index": 5,
+    "src": "c = 0 + y\nb = 2 - -1\na = b - -1\ne = a\nreturn e * x",
+    "mutant": "M1",
+    "seconds": 0.009210721,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 4,
+    "actual": 2,
+    "after": "return 2 * x"
+  },
+  {
+    "method": "D",
+    "seed": 8102,
+    "index": 12,
+    "src": "b = y + x\na = x + 2\nd = b * a\na = x - y\nc = b * a\nf = d + c\nreturn f + x",
+    "mutant": "M4",
+    "seconds": 0.022602,
+    "kind": "value",
+    "input": [
+      2,
+      3
+    ],
+    "expected": 17,
+    "actual": 42,
+    "after": "b = y + x\na = x + 2\nd = b * a\nf = d + d\nreturn f + x"
+  },
+  {
+    "method": "D",
+    "seed": 8102,
+    "index": 28,
+    "src": "d = y - x\nd = y - x\ne = 1 * 1\nc = e * 0\nf = c\nreturn f - y",
+    "mutant": "M3",
+    "seconds": 0.047239186,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": -1,
+    "after": "return y"
+  },
+  {
+    "method": "D",
+    "seed": 8102,
+    "index": 35,
+    "src": "d = 5 + y\nf = 0\nb = f - y\nf = y * x\ne = b * f\nreturn e + y",
+    "mutant": "M2",
+    "seconds": 0.05893575,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": -2,
+    "actual": -1,
+    "after": "return y"
+  },
+  {
+    "method": "D",
+    "seed": 8102,
+    "index": 36,
+    "src": "c = x * y\nd = c\nb = d\nc = y + x\nreturn b + c",
+    "mutant": "M6",
+    "seconds": 0.061279144,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": -1,
+    "actual": 0,
+    "after": "c = y + x\nreturn c + c"
+  },
+  {
+    "method": "A",
+    "seed": 8102,
+    "index": 933,
+    "src": "f = -1 + 0\nf = 2 - y\na = 2 + x\nreturn 3 - 2147483647",
+    "mutant": "M1",
+    "seconds": 0.162928036,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -2147483644,
+    "actual": 2147483644,
+    "after": "return 2147483644"
+  },
+  {
+    "method": "B",
+    "seed": 8102,
+    "index": 10,
+    "src": "a = x + 0\na = x + 0\nb = a\nc = b * y\nc = b * y\nreturn c",
+    "mutant": "M5",
+    "seconds": 0.006343964,
+    "kind": "invalid_output",
+    "reason": "undefined c",
+    "after": "c = c\nreturn c"
+  },
+  {
+    "method": "B",
+    "seed": 8102,
+    "index": 111,
+    "src": "a = 2147483647 + 1\nb = a - 2\nb = a - 2\nreturn x + b",
+    "mutant": "M1",
+    "seconds": 0.06571387,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2147483646,
+    "actual": -2147483646,
+    "after": "return x + -2147483646"
+  },
+  {
+    "method": "B",
+    "seed": 8102,
+    "index": 220,
+    "src": "a = x * y\nb = a * 1\na = a + x\nreturn a - b",
+    "mutant": "M6",
+    "seconds": 0.13504533,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": 0,
+    "after": "return 0"
+  },
+  {
+    "method": "B",
+    "seed": 8102,
+    "index": 337,
+    "src": "b = x + y\nreturn 0 - b",
+    "mutant": "M3",
+    "seconds": 0.200347817,
+    "kind": "value",
+    "input": [
+      2,
+      3
+    ],
+    "expected": -5,
+    "actual": 5,
+    "after": "b = x + y\nreturn b"
+  },
+  {
+    "method": "B",
+    "seed": 8102,
+    "index": 832,
+    "src": "a = 2147483647 * 3\nb = a + 1\na = a + x\nreturn a - b",
+    "mutant": "M2",
+    "seconds": 0.480126485,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 0,
+    "actual": -1,
+    "after": "return -1"
+  },
+  {
+    "method": "D",
+    "seed": 8103,
+    "index": 1,
+    "src": "c = x - y\nc = x * 5\ne = y * x\nf = e\nd = f\ne = x - y\na = d + e\nreturn a - x",
+    "mutant": "M6",
+    "seconds": 0.003613251,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 0,
+    "actual": 3,
+    "after": "e = x - y\na = e + e\nreturn a - x"
+  },
+  {
+    "method": "D",
+    "seed": 8103,
+    "index": 2,
+    "src": "c = x - x\nc = x * 5\na = 0 - y\nd = a * 1\nreturn d",
+    "mutant": "M3",
+    "seconds": 0.004874852,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": -1,
+    "after": "return y"
+  },
+  {
+    "method": "D",
+    "seed": 8103,
+    "index": 3,
+    "src": "f = y - 2\na = 2147483647\ne = a + x\na = x + y\nd = e - a\nreturn d + 1",
+    "mutant": "M2",
+    "seconds": 0.007054549,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -2147483648,
+    "actual": 1,
+    "after": "e = 2147483647 + x\nd = e - 2147483647\nreturn d + 1"
+  },
+  {
+    "method": "D",
+    "seed": 8103,
+    "index": 5,
+    "src": "d = y - x\nf = d * x\nd = d + y\nf = x + d\ne = d\nreturn e + x",
+    "mutant": "M5",
+    "seconds": 0.01131169,
+    "kind": "invalid_output",
+    "reason": "undefined d",
+    "after": "d = d + y\nreturn d + x"
+  },
+  {
+    "method": "D",
+    "seed": 8103,
+    "index": 8,
+    "src": "f = 2 - 2\nc = f - 2147483647\nreturn c",
+    "mutant": "M1",
+    "seconds": 0.01654143,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -2147483647,
+    "actual": 2147483647,
+    "after": "return 2147483647"
+  },
+  {
+    "method": "D",
+    "seed": 8103,
+    "index": 56,
+    "src": "d = 3 - y\nf = y * x\nb = x * 2\na = f - b\nb = x + y\nc = f - b\ne = a - c\nreturn e - 1",
+    "mutant": "M4",
+    "seconds": 0.103627119,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": -3,
+    "actual": -1,
+    "after": "return -1"
+  },
+  {
+    "method": "A",
+    "seed": 8103,
+    "index": 7,
+    "src": "f = 1 - -2147483648\nreturn f * y",
+    "mutant": "M1",
+    "seconds": 0.001924067,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 2147483647,
+    "actual": -2147483647,
+    "after": "return 2147483647 * y"
+  },
+  {
+    "method": "A",
+    "seed": 8103,
+    "index": 224,
+    "src": "a = 5\nf = x + a\nd = y * 0\nb = a + -2147483648\ne = d\na = a - x\nd = y + d\ne = f\nf = a + b\nreturn a * 3",
+    "mutant": "M2",
+    "seconds": 0.040065504,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 12,
+    "actual": 15,
+    "after": "return 15"
+  },
+  {
+    "method": "A",
+    "seed": 8103,
+    "index": 877,
+    "src": "c = -1 - x\ne = y * -1\nf = c\nd = x\nc = e - c\na = 2147483647\nb = y * e\na = f - 0\nb = -1\nd = -2147483648\ne = a\nreturn -1 - f",
+    "mutant": "M6",
+    "seconds": 0.162592506,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 0,
+    "actual": -2,
+    "after": "c = -1 - x\ne = y * -1\nc = e - c\nreturn -1 - c"
+  },
+  {
+    "method": "B",
+    "seed": 8103,
+    "index": 6,
+    "src": "a = x * y\na = a + x\nb = a + 1\na = a + x\nreturn 1 - b",
+    "mutant": "M5",
+    "seconds": 0.005213699,
+    "kind": "invalid_output",
+    "reason": "undefined a",
+    "after": "a = a + x\nb = a + 1\nreturn 1 - b"
+  },
+  {
+    "method": "B",
+    "seed": 8103,
+    "index": 33,
+    "src": "a = 2147483647 + 1\nb = a - 2\nreturn x + b",
+    "mutant": "M1",
+    "seconds": 0.020580271,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2147483646,
+    "actual": -2147483646,
+    "after": "return x + -2147483646"
+  },
+  {
+    "method": "B",
+    "seed": 8103,
+    "index": 118,
+    "src": "a = x * y\nb = a - 1\na = a + x\nreturn 0 - b",
+    "mutant": "M3",
+    "seconds": 0.075394976,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 1,
+    "actual": -1,
+    "after": "a = x * y\nb = a - 1\nreturn b"
+  },
+  {
+    "method": "B",
+    "seed": 8103,
+    "index": 378,
+    "src": "a = 3\nb = 5\nc = a + b\nd = c * 1\ne = a + b\ne = a + y\nreturn d + e",
+    "mutant": "M2",
+    "seconds": 0.226367312,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 11,
+    "actual": 16,
+    "after": "return 16"
+  },
+  {
+    "method": "B",
+    "seed": 8103,
+    "index": 564,
+    "src": "a = y * y\nb = a * 1\na = a + x\nreturn a - b",
+    "mutant": "M6",
+    "seconds": 0.340380572,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": 0,
+    "after": "return 0"
+  },
+  {
+    "method": "C",
+    "seed": 8103,
+    "index": 6,
+    "src": "a = 5 * -2147483648\na = y + y\nb = -1 * y\nf = 3 + 5\ne = 0 * 1\ne = f + b\nd = 5 + f\ne = e\nreturn e + b",
+    "mutant": "M2",
+    "seconds": 0.013845393,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 8,
+    "actual": 0,
+    "after": "b = -1 * y\nreturn b"
+  },
+  {
+    "method": "C",
+    "seed": 8103,
+    "index": 6,
+    "src": "a = 5 * -2147483648\na = y + y\nb = -1 * y\nf = 3 + 5\ne = 0 * 1\ne = f + b\nd = 5 + f\ne = e\nreturn e + b",
+    "mutant": "M5",
+    "seconds": 0.014459537,
+    "kind": "invalid_output",
+    "reason": "undefined e",
+    "after": "b = -1 * y\ne = e\nreturn e + b"
+  },
+  {
+    "method": "C",
+    "seed": 8103,
+    "index": 23,
+    "src": "a = y * x\na = -2147483648 - 3\ne = a - 2\nf = x - a\nc = a - x\nf = a * c\nb = e + a\nd = f - 0\nc = 0 * 2147483647\nd = d - 2\nreturn f * e",
+    "mutant": "M1",
+    "seconds": 0.050453158,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2147483603,
+    "actual": 2147483639,
+    "after": "c = -2147483645 - x\nf = -2147483645 * c\nreturn f * 2147483647"
+  },
+  {
+    "method": "C",
+    "seed": 8103,
+    "index": 34,
+    "src": "d = -1 + x\na = 2147483647 - 5\nb = y\na = b + x\ne = x - y\na = x * d\nc = b * x\nf = y + a\na = y + 2\na = y * -1\nreturn 0 - b",
+    "mutant": "M3",
+    "seconds": 0.077573851,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": -1,
+    "after": "return y"
+  },
+  {
+    "method": "C",
+    "seed": 8103,
+    "index": 56,
+    "src": "b = -2147483648 - y\nb = 5\nd = 0 - x\nb = d\nf = d\nb = y + x\nc = y - b\nd = c * c\nb = f + x\nf = x * -1\nb = b * 2\nc = f + c\nreturn b - f",
+    "mutant": "M6",
+    "seconds": 0.11254494,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": 5,
+    "after": "b = y + x\nc = y - b\nd = c * c\nb = d + x\nf = x * -1\nb = b * 2\nreturn b - f"
+  },
+  {
+    "method": "A",
+    "seed": 8104,
+    "index": 736,
+    "src": "d = 1 + 5\nreturn 5 - d",
+    "mutant": "M1",
+    "seconds": 0.119127663,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -1,
+    "actual": 1,
+    "after": "return 1"
+  },
+  {
+    "method": "B",
+    "seed": 8104,
+    "index": 4,
+    "src": "a = 2147483647 + 1\na = 2147483647 + 1\nb = a - 2\nreturn x + b",
+    "mutant": "M1",
+    "seconds": 0.001763495,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2147483646,
+    "actual": -2147483646,
+    "after": "return x + -2147483646"
+  },
+  {
+    "method": "B",
+    "seed": 8104,
+    "index": 5,
+    "src": "a = x + y\na = x + y\nb = x + y\nreturn a * b",
+    "mutant": "M5",
+    "seconds": 0.003951297,
+    "kind": "invalid_output",
+    "reason": "undefined a",
+    "after": "a = a\nb = x + y\nreturn a * b"
+  },
+  {
+    "method": "B",
+    "seed": 8104,
+    "index": 493,
+    "src": "a = x * y\nb = a * 1\na = a + x\nreturn a - b",
+    "mutant": "M6",
+    "seconds": 0.302522417,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": 0,
+    "after": "return 0"
+  },
+  {
+    "method": "B",
+    "seed": 8104,
+    "index": 1106,
+    "src": "b = -1 * -1\na = x * -1\nb = a + 1\na = a + x\nreturn a - b",
+    "mutant": "M2",
+    "seconds": 0.69223474,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 0,
+    "actual": -1,
+    "after": "a = x * -1\na = a + x\nreturn a - 1"
+  },
+  {
+    "method": "B",
+    "seed": 8104,
+    "index": 1319,
+    "src": "a = x + y\na = x + y\nb = 0 - y\nreturn a * b",
+    "mutant": "M3",
+    "seconds": 0.820779713,
+    "kind": "value",
+    "input": [
+      2,
+      3
+    ],
+    "expected": -15,
+    "actual": 15,
+    "after": "a = x + y\na = a\nreturn a * y"
+  },
+  {
+    "method": "C",
+    "seed": 8104,
+    "index": 4,
+    "src": "a = 2 + y\nd = a\nf = -2147483648\nb = 1\nc = x - x\ne = f + b\nc = -2147483648 - e\ne = 2 + e\ne = 5 + f\na = b * 2\nreturn c + d",
+    "mutant": "M1",
+    "seconds": 0.007657553,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 1,
+    "actual": 3,
+    "after": "a = 2 + y\nd = a\nreturn 1 + d"
+  },
+  {
+    "method": "C",
+    "seed": 8104,
+    "index": 4,
+    "src": "a = 2 + y\nd = a\nf = -2147483648\nb = 1\nc = x - x\ne = f + b\nc = -2147483648 - e\ne = 2 + e\ne = 5 + f\na = b * 2\nreturn c + d",
+    "mutant": "M6",
+    "seconds": 0.008782397,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 0,
+    "actual": 1,
+    "after": "a = 2\nreturn -1 + a"
+  },
+  {
+    "method": "C",
+    "seed": 8104,
+    "index": 28,
+    "src": "d = y * x\nc = x * -1\nd = 5 + d\nc = y\nb = 2147483647 * c\nc = c * b\na = 5 - d\nd = a - 2\na = d + x\nb = b\nd = -1 * x\nreturn a + c",
+    "mutant": "M5",
+    "seconds": 0.056840423,
+    "kind": "invalid_output",
+    "reason": "undefined d",
+    "after": "d = 5 + d\nb = 2147483647 * y\nc = y * b\na = 5 - d\nd = a - 2\na = d + x\nreturn a + c"
+  },
+  {
+    "method": "C",
+    "seed": 8104,
+    "index": 41,
+    "src": "f = 5 * 1\nb = 3\nd = 2147483647 + f\na = 1 * 3\nb = d + 3\na = b * d\nb = y + 1\na = d - 1\nb = 0 * 0\nf = d\nc = a - f\nd = x - 2\nreturn c * d",
+    "mutant": "M2",
+    "seconds": 0.080117192,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2,
+    "actual": 2147483644,
+    "after": "return 2147483644"
+  },
+  {
+    "method": "C",
+    "seed": 8104,
+    "index": 144,
+    "src": "f = y\nb = f + 2\nc = -1\na = 2147483647 * 2147483647\nb = 2147483647 + y\nc = 1 + c\nreturn c - b",
+    "mutant": "M3",
+    "seconds": 0.253178836,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -2147483647,
+    "actual": 2147483647,
+    "after": "b = 2147483647 + y\nreturn b"
+  },
+  {
+    "method": "D",
+    "seed": 8104,
+    "index": 2,
+    "src": "e = x + y\nd = e\nf = d\ne = y * x\na = f * e\nreturn a * x",
+    "mutant": "M6",
+    "seconds": 0.004207268,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 0,
+    "actual": 1,
+    "after": "e = y * x\na = e * e\nreturn a * x"
+  },
+  {
+    "method": "D",
+    "seed": 8104,
+    "index": 6,
+    "src": "f = x + 2147483647\nf = y - y\ne = y + x\nb = e - x\ne = e - y\nb = x * e\nc = e\nreturn c + y",
+    "mutant": "M5",
+    "seconds": 0.010500216,
+    "kind": "invalid_output",
+    "reason": "undefined e",
+    "after": "e = e - y\nreturn e + y"
+  },
+  {
+    "method": "D",
+    "seed": 8104,
+    "index": 7,
+    "src": "e = 1 * 5\ne = -1 + x\nd = x + y\nb = y + 2\nc = d - b\nb = y - x\nf = d - b\na = c - f\nreturn a - y",
+    "mutant": "M4",
+    "seconds": 0.012727642,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -2,
+    "actual": 0,
+    "after": "return 0 - y"
+  },
+  {
+    "method": "D",
+    "seed": 8104,
+    "index": 15,
+    "src": "b = 2 + x\nb = 3 + y\na = 0 - x\nc = a * 1\nf = c\nreturn f - x",
+    "mutant": "M3",
+    "seconds": 0.025377819,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": -2,
+    "actual": 0,
+    "after": "return 0"
+  },
+  {
+    "method": "D",
+    "seed": 8104,
+    "index": 23,
+    "src": "c = 2 + 2147483647\na = c - -1\nreturn a",
+    "mutant": "M1",
+    "seconds": 0.03619518,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -2147483646,
+    "actual": 2147483646,
+    "after": "return 2147483646"
+  },
+  {
+    "method": "D",
+    "seed": 8104,
+    "index": 33,
+    "src": "c = x - y\nc = 1\nf = 0\nd = f - x\nf = x * y\nreturn d - f",
+    "mutant": "M2",
+    "seconds": 0.051977213,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 0,
+    "actual": -1,
+    "after": "d = 0 - x\nreturn d"
+  },
+  {
+    "method": "B",
+    "seed": 8105,
+    "index": 4,
+    "src": "a = x * x\nb = a + 1\na = a + x\na = a + x\nreturn a - b",
+    "mutant": "M5",
+    "seconds": 0.004098804,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": 0,
+    "after": "a = x * x\nb = a + 1\na = a + x\nreturn a - b"
+  },
+  {
+    "method": "B",
+    "seed": 8105,
+    "index": 24,
+    "src": "a = 2147483647 + 1\na = 2147483647 + 1\nb = a - 2\nreturn x + b",
+    "mutant": "M1",
+    "seconds": 0.01376899,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2147483646,
+    "actual": -2147483646,
+    "after": "return x + -2147483646"
+  },
+  {
+    "method": "B",
+    "seed": 8105,
+    "index": 520,
+    "src": "a = y + 1\na = 2147483647 + 1\na = y + 1\nb = a - 2\nreturn x + b",
+    "mutant": "M2",
+    "seconds": 0.353167157,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -1,
+    "actual": 2147483646,
+    "after": "return x + 2147483646"
+  },
+  {
+    "method": "B",
+    "seed": 8105,
+    "index": 1169,
+    "src": "a = x * y\nb = a * 1\na = a + x\nreturn a - b",
+    "mutant": "M6",
+    "seconds": 0.802737196,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": 0,
+    "after": "return 0"
+  },
+  {
+    "method": "B",
+    "seed": 8105,
+    "index": 1315,
+    "src": "a = x * y\na = x * y\nb = a + 1\nreturn 0 - b",
+    "mutant": "M3",
+    "seconds": 0.920336657,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -1,
+    "actual": 1,
+    "after": "a = x * y\na = a\nb = a + 1\nreturn b"
+  },
+  {
+    "method": "C",
+    "seed": 8105,
+    "index": 1,
+    "src": "c = x + y\nd = c * 2147483647\nc = d + d\nc = d - c\nreturn c + y",
+    "mutant": "M5",
+    "seconds": 0.002417153,
+    "kind": "value",
+    "input": [
+      2,
+      3
+    ],
+    "expected": -2147483640,
+    "actual": 2147483641,
+    "after": "c = x + y\nd = c * 2147483647\nc = d - c\nreturn c + y"
+  },
+  {
+    "method": "C",
+    "seed": 8105,
+    "index": 4,
+    "src": "a = -1 + 5\na = 0\ne = a\ne = y - e\nb = a * a\na = -2147483648 * 5\nf = b - e\ne = 5 + a\na = x + f\nf = -2147483648 - f\ne = y - x\nc = y\nreturn e * 2",
+    "mutant": "M2",
+    "seconds": 0.00793796,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 0,
+    "actual": 10,
+    "after": "return 10"
+  },
+  {
+    "method": "C",
+    "seed": 8105,
+    "index": 5,
+    "src": "a = x - x\nc = y - y\nb = a + -1\ne = a\ne = x\nb = 5 + b\nreturn -1 - 3",
+    "mutant": "M1",
+    "seconds": 0.009644998,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -4,
+    "actual": 4,
+    "after": "return 4"
+  },
+  {
+    "method": "C",
+    "seed": 8105,
+    "index": 8,
+    "src": "e = x + x\nb = y * e\ne = 0 - b\nc = e * y\nf = x\ne = -1 * c\ne = 2147483647\nd = c\na = e + c\ne = x\nreturn e - c",
+    "mutant": "M3",
+    "seconds": 0.016539517,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 3,
+    "actual": -1,
+    "after": "e = x + x\nb = y * e\nc = b * y\nreturn x - c"
+  },
+  {
+    "method": "C",
+    "seed": 8105,
+    "index": 24,
+    "src": "d = x * x\ne = d - 0\nc = -2147483648 - x\nd = c + 2\na = d\nd = d + a\nf = 2147483647\nf = f * x\nb = a * a\nreturn a + f",
+    "mutant": "M6",
+    "seconds": 0.049591068,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -2147483646,
+    "actual": 4,
+    "after": "c = -2147483648 - x\nd = c + 2\nd = d + d\nf = 2147483647 * x\nreturn d + f"
+  },
+  {
+    "method": "C",
+    "seed": 8105,
+    "index": 1099,
+    "src": "e = x - y\nc = x - e\ne = 5 + 0\nb = e * e\ne = b * c\nd = 0 * c\nd = d - 2147483647\na = x + 2\nd = a + 2\nf = b + x\nreturn x - e",
+    "mutant": "M4",
+    "seconds": 2.005964254,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 26,
+    "actual": -1,
+    "after": "e = x - y\nc = x - e\nreturn c"
+  },
+  {
+    "method": "D",
+    "seed": 8105,
+    "index": 3,
+    "src": "c = 2\nd = x + y\nb = d * y\nd = d + x\nb = y - d\nreturn d",
+    "mutant": "M5",
+    "seconds": 0.005148467,
+    "kind": "invalid_output",
+    "reason": "undefined d",
+    "after": "d = d + x\nreturn d"
+  },
+  {
+    "method": "D",
+    "seed": 8105,
+    "index": 4,
+    "src": "d = 5 - x\nf = 5\nb = f + y\nf = y + x\ne = b + f\nreturn e - y",
+    "mutant": "M2",
+    "seconds": 0.006559138,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 5,
+    "actual": 10,
+    "after": "b = 5 + y\ne = b + 5\nreturn e - y"
+  },
+  {
+    "method": "D",
+    "seed": 8105,
+    "index": 5,
+    "src": "f = x * y\ne = f\na = e\nf = y + x\nc = a * f\nreturn c + x",
+    "mutant": "M6",
+    "seconds": 0.009472314,
+    "kind": "value",
+    "input": [
+      2,
+      3
+    ],
+    "expected": 32,
+    "actual": 27,
+    "after": "f = y + x\nc = f * f\nreturn c + x"
+  },
+  {
+    "method": "D",
+    "seed": 8105,
+    "index": 11,
+    "src": "d = y - -1\nd = y * y\nf = y - x\na = x * 3\ne = f + a\na = x + y\nb = f + a\nreturn e + b",
+    "mutant": "M4",
+    "seconds": 0.019858825,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": -1,
+    "actual": 2,
+    "after": "f = y - x\na = x * 3\ne = f + a\nreturn e + e"
+  },
+  {
+    "method": "D",
+    "seed": 8105,
+    "index": 23,
+    "src": "e = -1 - 2\nc = e + 2147483647\nreturn c",
+    "mutant": "M1",
+    "seconds": 0.04307459,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2147483644,
+    "actual": -2147483646,
+    "after": "return -2147483646"
+  },
+  {
+    "method": "D",
+    "seed": 8105,
+    "index": 62,
+    "src": "d = x + y\nb = 0\ne = b - x\nreturn e + b",
+    "mutant": "M3",
+    "seconds": 0.119570937,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": -1,
+    "actual": 1,
+    "after": "return x"
+  },
+  {
+    "method": "A",
+    "seed": 8105,
+    "index": 204,
+    "src": "e = -2147483648\nreturn 2147483647 - -2147483648",
+    "mutant": "M1",
+    "seconds": 0.032175775,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -1,
+    "actual": 1,
+    "after": "return 1"
+  },
+  {
+    "method": "A",
+    "seed": 8105,
+    "index": 245,
+    "src": "f = -1 * y\ne = -1\nb = f - x\nc = 3\na = x + c\ne = e - c\nd = y + 2\nd = d\na = d + y\nreturn d - a",
+    "mutant": "M5",
+    "seconds": 0.040916624,
+    "kind": "invalid_output",
+    "reason": "undefined d",
+    "after": "d = d\na = d + y\nreturn d - a"
+  },
+  {
+    "method": "C",
+    "seed": 8106,
+    "index": 2,
+    "src": "f = y + y\nreturn 0 - y",
+    "mutant": "M3",
+    "seconds": 0.003374142,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": -1,
+    "after": "return y"
+  },
+  {
+    "method": "C",
+    "seed": 8106,
+    "index": 3,
+    "src": "d = -2147483648 - 5\na = 2147483647\nb = d - d\nc = x - x\ne = x - y\nf = x - -1\nreturn -2147483648 - 5",
+    "mutant": "M1",
+    "seconds": 0.004899238,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2147483643,
+    "actual": -2147483643,
+    "after": "return -2147483643"
+  },
+  {
+    "method": "C",
+    "seed": 8106,
+    "index": 4,
+    "src": "c = 2 + -2147483648\ne = x - x\nc = 1 - 1\nb = x - -2147483648\nd = b - x\nc = c\ne = 3 - d\nc = e - c\nc = 3\nc = 2 + -2147483648\nf = d - c\nreturn e * e",
+    "mutant": "M2",
+    "seconds": 0.007753613,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 9,
+    "actual": 0,
+    "after": "return 0"
+  },
+  {
+    "method": "C",
+    "seed": 8106,
+    "index": 21,
+    "src": "d = y * -2147483648\ne = y * 3\ne = 2 + e\nreturn y * e",
+    "mutant": "M5",
+    "seconds": 0.04035044,
+    "kind": "invalid_output",
+    "reason": "undefined e",
+    "after": "e = 2 + e\nreturn y * e"
+  },
+  {
+    "method": "C",
+    "seed": 8106,
+    "index": 31,
+    "src": "a = x * 5\ne = x * a\na = -1 * x\nb = -1 * 2\nd = e\nf = b + e\ne = 3 - e\ne = x + f\nf = b * x\nc = f + 3\nf = y - f\nreturn e - d",
+    "mutant": "M6",
+    "seconds": 0.062753277,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -2,
+    "actual": 0,
+    "after": "return 0"
+  },
+  {
+    "method": "D",
+    "seed": 8106,
+    "index": 1,
+    "src": "e = y - y\ne = y\nf = x + y\na = y * 2\nc = f - a\na = y * x\nb = f - a\nd = c + b\nreturn d - y",
+    "mutant": "M4",
+    "seconds": 0.00320269,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 4,
+    "actual": 5,
+    "after": "f = x + y\na = y * 2\nc = f - a\nd = c + c\nreturn d - y"
+  },
+  {
+    "method": "D",
+    "seed": 8106,
+    "index": 3,
+    "src": "e = y + x\na = e + x\ne = e + y\na = x + e\nd = e\nreturn d * y",
+    "mutant": "M5",
+    "seconds": 0.008628608,
+    "kind": "invalid_output",
+    "reason": "undefined e",
+    "after": "e = e + y\nreturn e * y"
+  },
+  {
+    "method": "D",
+    "seed": 8106,
+    "index": 4,
+    "src": "d = y - 1\nd = y * x\na = x + y\ne = a\nc = e\nf = c - a\nreturn f - x",
+    "mutant": "M3",
+    "seconds": 0.009924994,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": -1,
+    "actual": 1,
+    "after": "return x"
+  },
+  {
+    "method": "D",
+    "seed": 8106,
+    "index": 11,
+    "src": "a = 5\na = 1 + 5\nf = y - x\nc = f\ne = c\nf = x + y\nd = e * f\nreturn d - x",
+    "mutant": "M6",
+    "seconds": 0.025370244,
+    "kind": "value",
+    "input": [
+      2,
+      3
+    ],
+    "expected": 3,
+    "actual": 23,
+    "after": "f = x + y\nd = f * f\nreturn d - x"
+  },
+  {
+    "method": "D",
+    "seed": 8106,
+    "index": 15,
+    "src": "e = 5 - x\ne = x + 3\nc = -1\nf = c + y\nc = y - x\nb = f * c\nreturn b + x",
+    "mutant": "M2",
+    "seconds": 0.033506917,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 0,
+    "actual": 1,
+    "after": "f = -1 + y\nb = f * -1\nreturn b + x"
+  },
+  {
+    "method": "D",
+    "seed": 8106,
+    "index": 23,
+    "src": "b = 0 + x\ne = -2147483648 * 5\nc = e + 5\nd = c\nreturn d - 1",
+    "mutant": "M1",
+    "seconds": 0.046084367,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -2147483644,
+    "actual": 2147483644,
+    "after": "return 2147483644"
+  },
+  {
+    "method": "A",
+    "seed": 8106,
+    "index": 265,
+    "src": "e = x - 1\nd = x + -1\na = -1 + 2147483647\na = a\na = -2147483648 - x\na = e + y\nreturn a",
+    "mutant": "M2",
+    "seconds": 0.041023565,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -1,
+    "actual": 2147483646,
+    "after": "return 2147483646"
+  },
+  {
+    "method": "B",
+    "seed": 8106,
+    "index": 20,
+    "src": "b = 2147483647 * 3\nb = x + 1\nreturn b",
+    "mutant": "M2",
+    "seconds": 0.012830014,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 1,
+    "actual": 2147483645,
+    "after": "return 2147483645"
+  },
+  {
+    "method": "B",
+    "seed": 8106,
+    "index": 27,
+    "src": "a = y * 3\nb = x - 1\nb = x - 1\nreturn b",
+    "mutant": "M5",
+    "seconds": 0.01607299,
+    "kind": "invalid_output",
+    "reason": "undefined b",
+    "after": "b = b\nreturn b"
+  },
+  {
+    "method": "B",
+    "seed": 8106,
+    "index": 43,
+    "src": "a = 2147483647 + 1\nb = a - 2\nreturn -1 + b",
+    "mutant": "M1",
+    "seconds": 0.027682119,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2147483645,
+    "actual": -2147483647,
+    "after": "return -2147483647"
+  },
+  {
+    "method": "B",
+    "seed": 8106,
+    "index": 1420,
+    "src": "a = x + y\nb = a * 1\na = a + x\nreturn a - b",
+    "mutant": "M6",
+    "seconds": 0.908837361,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": 0,
+    "after": "return 0"
+  },
+  {
+    "method": "D",
+    "seed": 8107,
+    "index": 1,
+    "src": "f = y + 1\nd = 0 * 0\ne = d - 3\na = e\nreturn a + x",
+    "mutant": "M1",
+    "seconds": 0.001258435,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -3,
+    "actual": 3,
+    "after": "return 3 + x"
+  },
+  {
+    "method": "D",
+    "seed": 8107,
+    "index": 7,
+    "src": "f = x + y\nc = f - y\nf = f * x\nc = y * f\nd = f\nreturn d * x",
+    "mutant": "M5",
+    "seconds": 0.009190764,
+    "kind": "invalid_output",
+    "reason": "undefined f",
+    "after": "f = f * x\nreturn f * x"
+  },
+  {
+    "method": "D",
+    "seed": 8107,
+    "index": 9,
+    "src": "d = x + y\nc = y - 2\nf = d - c\nc = y + x\ne = d - c\nreturn f + e",
+    "mutant": "M4",
+    "seconds": 0.013134787,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2,
+    "actual": 4,
+    "after": "d = x + y\nc = y - 2\nf = d - c\nreturn f + f"
+  },
+  {
+    "method": "D",
+    "seed": 8107,
+    "index": 13,
+    "src": "c = y - -1\nb = -2147483648\nd = b + x\nb = x + y\nreturn d + b",
+    "mutant": "M2",
+    "seconds": 0.017969584,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -2147483648,
+    "actual": 0,
+    "after": "d = -2147483648 + x\nreturn d + -2147483648"
+  },
+  {
+    "method": "D",
+    "seed": 8107,
+    "index": 20,
+    "src": "e = y - y\ne = 2147483647 * y\nb = 0\na = b - y\nf = a * b\nreturn f - x",
+    "mutant": "M3",
+    "seconds": 0.031727643,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": -1,
+    "actual": 1,
+    "after": "return x"
+  },
+  {
+    "method": "D",
+    "seed": 8107,
+    "index": 37,
+    "src": "b = y + 2147483647\nb = y - y\na = x - y\nd = a\nc = d\na = y * x\nf = c - a\nreturn f - x",
+    "mutant": "M6",
+    "seconds": 0.06509077,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 2,
+    "actual": -1,
+    "after": "return 0 - x"
+  },
+  {
+    "method": "B",
+    "seed": 8107,
+    "index": 3,
+    "src": "f = 2147483647 + 1\nb = 0 - 2\nreturn x + b",
+    "mutant": "M1",
+    "seconds": 0.001359054,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": -2,
+    "actual": 2,
+    "after": "return x + 2"
+  },
+  {
+    "method": "B",
+    "seed": 8107,
+    "index": 21,
+    "src": "a = x + 0\nb = a\nc = b * y\nc = b * y\nreturn c",
+    "mutant": "M5",
+    "seconds": 0.010266186,
+    "kind": "invalid_output",
+    "reason": "undefined c",
+    "after": "c = c\nreturn c"
+  },
+  {
+    "method": "B",
+    "seed": 8107,
+    "index": 163,
+    "src": "a = -1 * y\nb = a * 1\na = a + a\nreturn a - b",
+    "mutant": "M6",
+    "seconds": 0.078975086,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": 1,
+    "actual": 0,
+    "after": "return 0"
+  },
+  {
+    "method": "C",
+    "seed": 8107,
+    "index": 5,
+    "src": "c = y - y\nreturn 5 - 1",
+    "mutant": "M1",
+    "seconds": 0.007046064,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 4,
+    "actual": -4,
+    "after": "return -4"
+  },
+  {
+    "method": "C",
+    "seed": 8107,
+    "index": 8,
+    "src": "b = x\nb = y * 2147483647\nc = b * 2\nd = 2147483647 - b\nd = d * c\ne = 5 + b\nb = c\nreturn d - e",
+    "mutant": "M5",
+    "seconds": 0.013009642,
+    "kind": "invalid_output",
+    "reason": "undefined d",
+    "after": "b = y * 2147483647\nc = b * 2\nd = d * c\ne = 5 + b\nreturn d - e"
+  },
+  {
+    "method": "C",
+    "seed": 8107,
+    "index": 13,
+    "src": "f = x - x\nc = 1 * y\nf = 5 - c\ne = x + 2147483647\nd = 0 * c\nf = e + f\nreturn 2 - f",
+    "mutant": "M2",
+    "seconds": 0.01852573,
+    "kind": "value",
+    "input": [
+      0,
+      0
+    ],
+    "expected": 2147483646,
+    "actual": -2147483645,
+    "after": "e = x + 2147483647\nreturn 2 - e"
+  },
+  {
+    "method": "C",
+    "seed": 8107,
+    "index": 46,
+    "src": "e = x * x\nb = 2 * -2147483648\ne = -1 * b\nreturn b - x",
+    "mutant": "M3",
+    "seconds": 0.073616345,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": -1,
+    "actual": 1,
+    "after": "return x"
+  },
+  {
+    "method": "C",
+    "seed": 8107,
+    "index": 103,
+    "src": "e = 3 * y\na = e + y\nf = e\nd = f - a\nb = a - x\nc = x * a\ne = 2 - f\na = a\na = c + b\nd = 5\nd = b\nb = d * e\nreturn d + 0",
+    "mutant": "M6",
+    "seconds": 0.169117994,
+    "kind": "value",
+    "input": [
+      1,
+      -1
+    ],
+    "expected": -5,
+    "actual": -25,
+    "after": "e = 3 * y\na = e + y\nb = a - x\ne = 2 - e\nb = b * e\nreturn b"
+  }
+]

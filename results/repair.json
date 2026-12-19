@@ -1,0 +1,16 @@
+{
+  "pilot": {
+    "valid": 2100,
+    "rejected": 2400,
+    "input_vectors": 25200,
+    "failing_programs_before": 1,
+    "failing_programs_after": 0
+  },
+  "full": {
+    "valid": 28776,
+    "rejected": 19224,
+    "input_vectors": 345312,
+    "failing_programs_before": 328,
+    "failing_programs_after": 0
+  }
+}
