@@ -1,0 +1,223 @@
+% !TeX program = xelatex
+\documentclass[UTF8,fontset=fandol,a4paper,zihao=-4]{ctexart}
+\usepackage{course}
+\hypersetup{pdftitle={三地址码优化器的模糊测试}}
+\begin{document}
+\pagehead{01\quad 选题与判定}{三地址码优化器的模糊测试}
+{\sffamily\fontsize{13}{19}\selectfont\color{mute}行和分支都覆盖了，还能漏掉哪些计算错误？\par}
+{\sffamily\smallfont 洪正扬 \enspace / \enspace 杨舒\hfill 计算机安全课程实验报告\par}
+
+\lead{\emphline{摘要}\quad 四种方法共生成 48,000 个候选程序，其中 28,776 个通过检查。语法组和优化感知组每轮都覆盖了所有被测行和条件出口。面对人为植入的表达式复用错误，前者仅在 8 轮中的 2 轮检出，后者 8 轮全部检出。正常版未观察到语义差异。}
+
+\blocktitle{为什么选择这个目标}
+如果编译器把一次计算替换成过期的值，程序可能顺利结束，却给出错误的结果。假设返回值代表某项检查是否通过，那么即使进程从未崩溃，错误的优化也可能改变判定。因此，本实验直接比较优化前后的可观察行为。
+
+我们选择自编的直线三地址码（TAC）优化器。它能处理变量重赋值，同时没有循环、指针、函数调用或外部副作用。这使我们可以逐步手算结果，区分生成器给出的非法程序和优化器产生的错误。测试仅涉及本项目的教学语言。
+
+\blocktitle{怎样判断一次优化是否正确}
+输入 $x,y$ 只读。程序按顺序执行若干条赋值，以一条 \texttt{return} 结束。每条赋值先求右端再更新左端，变量必须先定义后读取。加、减、乘按有符号 32 位整数回绕。对合法程序 $P$ 和每个采样输入 $u$，优化器 $O$ 应满足
+\[
+ \operatorname{Valid}(O(P))\quad\text{且}\quad
+ \operatorname{Exec}(P,u)=\operatorname{Exec}(O(P),u).
+\]
+\subtitle{图 1}{正式实验中的候选程序与两类判定}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\fontsize{9.5}{13}\selectfont,
+   box/.style={draw=edge,fill=soft,minimum height=13mm,align=center,inner sep=0pt},
+   arrow/.style={->,>=stealth,line width=.7pt,draw=mute}]
+ \node[box,minimum width=26mm] (start) at (13,0) {候选程序\\48,000};
+ \node[box,minimum width=30mm] (ok) at (52,0) {合法输入\\28,776};
+ \node[box,minimum width=36mm] (out) at (96,0) {输出静态检查\\正常版及六个教学版};
+ \node[box,minimum width=36mm,fill=wash,draw=teal] (eval) at (144,0) {逐点比较返回值\\每个程序 12 组输入};
+ \draw[arrow] (start)--(ok);\draw[arrow] (ok)--(out);\draw[arrow] (out)--(eval);
+ \draw[arrow] (31.5,0) -- (31.5,-11);
+ \node[text=mute] at (31.5,-15){拒绝 19,224 个，计入预算};
+ \draw[arrow] (out.south) -- (96,-11);
+ \node[text=warm] at (96,-15){输出非法};
+ \draw[arrow] (eval.south) -- (144,-11);
+ \node[text=warm] at (144,-15){返回值不同};
+\end{tikzpicture}
+\end{center}
+\explain{每个版本单独判定。若优化结果出现未定义读等错误，记录输出非法，跳过该版本的数值比较。否则，用同一解释器对照优化前后的结果，保留第一个不同的输入和两侧返回值。}
+
+\blocktitle{用手算结果校验解释器}
+12 组固定输入覆盖零、异号、相等值、整数极值和乘法回绕。我们另用 12 个手算样例检查解释器。例如，令 $x=y=65{,}536$，则 \mbox{\texttt{return x * y}} 的数学乘积为 $2^{32}$，按本语言约定应返回 0。即使所有采样点结果都相等，仍无法证明两个程序对所有输入等价。
+\newpage
+\pagehead{02\quad 方法与过程}{从预实验到四组对照}
+优化器先正向处理常量折叠、常量传播、代数化简、公共子表达式消除和复制传播，再反向删除死代码。为了在已知答案的条件下评价测试方法，我们为六类规则各制作一个只改动一处的教学版本（M1 至 M6）。正常版与六个教学版使用相同的合法程序和输入。
+
+\blocktitle{预实验暴露了什么不足}
+种子 1700 至 1702 对应三轮预实验。A、B、C 每组每轮尝试 500 次，合计得到 4,500 个候选程序。各组通过检查的程序分别为 15、585、1,500 个。C 组三轮都实现了行和条件出口全覆盖，却只有一轮检出与表达式复用有关的 M4。
+
+例如，前后两条语句都计算 $a+b$，中间却改写了 $b$。两次计算使用同一个表达式，第二次未必可以沿用第一次的值。\citekey{1}为考察这类条件，我们在预实验后加入 D 组，让有无中间改写的情况都出现在输入中，并让计算结果参与返回值。
+
+\subtitle{表 1}{四组输入的来源和约束。生成器最多安排 12 条赋值。}
+{\tabfont
+\begin{tabularx}{\linewidth}{@{}L{27mm}Y L{44mm}@{}}
+\toprule
+方法 & 构造方式 & 如何处理定义关系\\
+\midrule
+A\enspace 随机 & 随机填入操作数和运算符，再替换一个词。 & 不检查变量是否已定义。\\[3pt]
+B\enspace 变异 & 从 6 个手写程序中抽取一个，做 1 至 4 次删除、复制、换序或替换。 & 修改后可能先读后写。\\[3pt]
+C\enspace 语法 & 按文法生成表达式和赋值，在每条赋值结束后更新可用变量集合。 & 只读取已定义的值。\\[3pt]
+D\enspace 优化感知 & 等概率选取六类规则模板之一，随机更换变量名、运算符并穿插无关计算。 & 保持输入合法，同时改变优化成立的条件。\\
+\bottomrule
+\end{tabularx}\par}
+\explain{四组均按种子生成。D 不读取教学版本的实现或运行反馈。预实验与正式实验的种子分离，教学错误集合保持不变。}
+
+\blocktitle{正式实验怎样计数}
+在 Linux x86-64、Python 3.12.3 下，四组分别使用种子 8100 至 8107，每轮轮换执行顺序，每组每轮固定 1,500 次尝试。重复样本和拒绝的输入均占用预算。每次保存程序、静态检查结果和完成时间，合法样本另存优化记录和各教学版本的差异类型。
+
+\emphline{覆盖范围}\quad 在正常版函数中插桩，计数 77 个可执行语句起始行，以及 22 个条件的 44 个真假出口。分母不含循环边、异常边或短路子条件。无插桩重放用于检查插桩是否改变结果。
+
+\emphline{比较单位}\quad 每轮的激活率为至少发生一次变换的合法程序占比。每轮的检出率为出现过差异的教学版本数除以 6。对同一版本重复命中只算一次。各组按轮计算指标，再求 8 轮的均值和样本标准差。
+
+\newpage
+\pagehead{03\quad 正式实验结果}{同样的覆盖率，不同的检出结果}
+四组各有 12,000 次尝试。共 6,944 个程序未通过语法检查，另有 12,280 个通过语法检查但违反静态约束。余下 28,776 个合法程序各对照六个教学版本，共完成 172,656 次程序与版本的比较。
+
+\subtitle{表 2}{输入质量、覆盖范围和检出率，百分数按轮统计}
+{\tabfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+组别 & 合法数 & 合法率 & 激活率 & 行覆盖 & 条件出口覆盖 & 检出率（均值 $\pm$ 标准差）\\
+\midrule
+A\enspace 随机 & 123 & 1.03 & 95.5 & 91.2 & 84.1 & $27.1\pm17.7$ \\
+B\enspace 变异 & 4,653 & 38.78 & 86.0 & 100 & 100 & $75.0\pm12.6$ \\
+C\enspace 语法 & 12,000 & 100 & 97.8 & 100 & 100 & $87.5\pm7.7$ \\
+D\enspace 优化感知 & 12,000 & 100 & 98.4 & 100 & 100 & $100.0\pm0.0$ \\
+\bottomrule
+\end{tabular*}\par}
+\explain{合法数是 8 轮合计。A 的激活率只以每轮少量合法样本为分母。若改用每秒合法程序数，A 至 D 的轮均值依次为 61、657、579、582。计时包含六版比较和插桩，不含写盘。}
+
+\blocktitle{差距来自哪一个教学版本}
+\subtitle{表 3}{每个教学版本有几轮被检出。满条表示 8 轮。}
+\newcommand{\hits}[1]{\begin{tikzpicture}[x=1mm,y=1mm,baseline=-.55ex]
+  \fill[edge!60] (0,-.85) rectangle (10,.85);
+  \fill[teal] (0,-.85) rectangle ({1.25*#1},.85);
+  \end{tikzpicture}\enspace #1}
+{\tabfont\renewcommand{\arraystretch}{1.34}
+\begin{tabularx}{\linewidth}{@{}lYcccc@{}}
+\toprule
+版本 & 唯一改动的行为 & A & B & C & D\\
+\midrule
+M1 & 常量减法交换左右操作数 & \hits{6} & \hits{8} & \hits{8} & \hits{8} \\
+M2 & 变量改写后保留旧常量 & \hits{4} & \hits{7} & \hits{8} & \hits{8} \\
+M3 & 将 $0-x$ 化简为 $x$ & \hits{1} & \hits{5} & \hits{8} & \hits{8} \\
+\textcolor{warm}{\bfseries M4} & \textcolor{warm}{右操作数改写后复用旧表达式} & \hits{0} & \hits{0} & \hits{2} & \hits{8} \\
+M5 & 逆向更新活跃变量时颠倒处理次序 & \hits{1} & \hits{8} & \hits{8} & \hits{8} \\
+M6 & 复制源改写后保留旧复制关系 & \hits{1} & \hits{8} & \hits{8} & \hits{8} \\
+\bottomrule
+\end{tabularx}\par}
+\lead{每组共有 $8\times6=48$ 个“轮次与版本”组合。C 组命中 42 个，D 组命中 48 个，检出率相差 12.5 个百分点。去掉 M4 后，两组均为 40/40。}
+
+B 组的合法程序中，平均有 27.2\% 发生公共子表达式复用，高于 C 组的 3.6\% 和 D 组的 9.8\%，但 B 没有检出 M4。能触发复用，并不能说明样本也覆盖了必须放弃复用的情况。
+
+\blocktitle{如果只比较数值}
+D 组在 M5 上的 2,006 次命中全部属于输出非法。事后排除非法输出，仍用六个版本作分母，D 组检出率从 100\% 降至 83.3\%，C 组从 87.5\% 降至 79.2\%。两组差距从 12.5 缩小到约 4.2 个百分点。若只记录能成功执行的输出，就会漏掉未定义读这类问题。
+
+\explain{本页数据取自 \fpath{results/full/} 下的 \fpath{trials.csv}、\fpath{rule_rates.csv}、\fpath{kinds.csv} 和 \fpath{prefix.csv}。}
+
+\newpage
+\pagehead{04\quad 个案与修复}{为什么行和分支全覆盖后仍会漏检}
+对于每个种子，我们在同一条输入流中找出两个序号。一个是行和条件出口首次同时全覆盖的时刻，另一个是首次检出 M4 的时刻。在检出 M4 的轮次中，两组事件的先后次序恰好相反。
+
+\subtitle{图 2}{每轮首次全覆盖与首次检出 M4 的位置，横轴为尝试序号（对数刻度）}
+% Each record is seed, C saturation, C first M4, D saturation, D first M4.
+% A zero in the M4 field means no detection within 1,500 attempts.
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\fontsize{9.2}{12}\selectfont]
+  \newcommand{\satmark}[2]{\fill[teal] (#1,#2) circle[radius=1.14mm];}
+  \newcommand{\hitmark}[2]{\path[draw=warm,fill=white,line width=.85pt]
+      (#1,#2) ++(0,1.42) -- ++(1.35,-1.42) -- ++(-1.35,-1.42) -- ++(-1.35,1.42) -- cycle;}
+  \newcommand{\pairmarks}[3]{%
+    \pgfmathsetmacro{\saturate}{#1+65*ln(#2)/ln(1500)}
+    \draw[edge,line width=.32pt] (#1,\yrow) -- ++(65,0);
+    \ifnum#3>0
+      \pgfmathsetmacro{\detected}{#1+65*ln(#3)/ln(1500)}
+      \draw[mute,line width=.84pt] (\saturate,\yrow)--(\detected,\yrow);
+      \hitmark{\detected}{\yrow}
+    \else
+      \node[text=mute,fill=white,inner sep=.6pt,font=\sffamily\fontsize{8.3}{10}\selectfont] at ({#1+58},\yrow){未检出};
+    \fi
+    \satmark{\saturate}{\yrow}}
+  \node[anchor=east,text=mute] at (10,5.6){种子};
+  \foreach \offset/\group in {16/C 语法,94/D 优化感知}{
+    \node[font=\sffamily\bfseries\smallfont] at ({\offset+32.5},5.6){\group};
+    \foreach \tick in {1,10,100,1500}{
+      \pgfmathsetmacro{\hpos}{\offset+65*ln(\tick)/ln(1500)}
+      \draw[edge,dashed,thin] (\hpos,1.8)--(\hpos,-38.6);
+      \node[text=mute] at (\hpos,-42.5){\tick};}}
+  \foreach \seed/\csat/\chit/\dsat/\dhit [count=\n from 0] in {
+    8100/53/0/242/10,8101/36/160/661/20,8102/22/0/36/12,8103/15/0/384/56,
+    8104/16/0/466/7,8105/29/1099/354/11,8106/142/0/625/1,8107/38/0/143/9}{
+    \pgfmathsetmacro{\yrow}{-5.2*\n}
+    \node[anchor=east] at (10,\yrow){\seed};
+    \pairmarks{16}{\csat}{\chit}
+    \pairmarks{94}{\dsat}{\dhit}}
+  \satmark{46}{-49}\node[anchor=west] at (49,-49){首次全覆盖};
+  \hitmark{91}{-49}\node[anchor=west] at (94,-49){首次检出 M4};
+\end{tikzpicture}
+\end{center}
+\explain{数据取自 \fpath{extension/data/full/quality.csv} 的 \fpath{both_i} 和 \fpath{results/full/firsts.json} 的 \fpath{index}。深色横线连接同一轮的两个时刻。未检出表示尝试 1,500 次后仍未观察到该差异。}
+
+C 组在种子 8101 的第 36 次、8105 的第 29 次尝试已达全覆盖，却分别到第 160 次和第 1,099 次才检出 M4。若一达到全覆盖就停止，这两次都会遗漏。D 组 8 轮都在全覆盖前检出 M4。
+
+\blocktitle{一次错误复用如何把 0 算成 9}
+D 组种子 8100 的第 10 个候选程序保存在 \fpath{tests/regression/M4.tac}。取 $x=1,\,y=-1$。
+\par\smallskip
+\begin{minipage}[t]{.32\linewidth}
+\setlength{\fboxsep}{8pt}\colorbox{soft}{\parbox[t]{\dimexpr\linewidth-2\fboxsep\relax}{%
+\ttfamily\fontsize{10.5}{14.4}\selectfont
+c = y * x\\
+f = x * 2\\
+d = c - f\\
+\textcolor{warm}{f = x * y}\\
+b = c - f\\
+return d * b}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.636\linewidth}
+\smallfont
+\emphline{原程序}\quad 起初 $c=-1$、$f=2$，所以 $d=-3$。第四行把 $f$ 改成 $-1$。此时重算 $c-f$ 得到 $b=0$，最终返回 $(-3)\times0=0$。\par\smallskip
+\emphline{M4}\quad 右操作数 $f$ 变化后，旧表达式仍在可用表中。优化器用旧的 $d$ 代替 $b$，程序返回 $(-3)\times(-3)=9$。\par\smallskip
+\emphline{修复}\quad 写入任一操作数或保存结果的变量时，都要删除相应记录。补丁见 \fpath{docs/M4.patch}。
+\end{minipage}
+\lead{正式实验回放了 28,776 个合法程序与 12 组输入，共 345,312 对。修复前有 328 个程序至少失败一次（C 组 3 个，D 组 325 个），修复后为 0。六个回归程序各用 81 组输入复验。}
+\explain{这里按程序计数。同一程序在多个输入上算错也只记一次。修复后的优化器与正常版源码一致，逐项计数保存在 \fpath{results/repair.json}。}
+
+\newpage
+\pagehead{05\quad 扩展实验与结论}{优化感知组做了哪些取舍}
+\blocktitle{全覆盖之后，程序仍在变化}
+把六类优化的触发情况各记为一位，一个程序就对应一种六位组合，包含完全没有变换的情形。我们离线回放预实验与正式实验的 52,500 条记录。C 组在正式实验中平均到第 43.9 次尝试即实现行和条件出口全覆盖，之后每轮仍新增 17.88 种组合，最终平均达到 31.88 种。
+
+累计覆盖相同的程序，触发的优化可能不同。这个比较保留了原有的输入顺序。各组达到全覆盖后的剩余预算不同，不能据新增总量比较探索速度。
+
+\blocktitle{换一批种子后，哪些差异仍然存在}
+扩展实验使用 20 个新种子（23100 至 23119），比较原四组和三个基于 C 的变体。变体分别加入恒等式、让返回值使用最后一次赋值、同时进行两种改写。每条输入流分别取前 5,000 次尝试、前 500 个合法程序和前 0.5 秒完成的程序，得到 140 条流、420 个前缀。同一条流的三个前缀相互重叠。
+
+扩展实验只运行正常版。2,213,522 个候选程序中，963,575 个合法。共检查 11,562,900 个程序与输入对，未观察到语义差异。下表固定每轮 500 个合法程序，按种子配对比较 C 和 D。
+
+\subtitle{表 4}{等合法数下的 20 轮均值及配对差异}
+{\tabfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+指标 & C & D & D 减 C & 差值的 95\% 区间 & 校正后 $p$ \\
+\midrule
+激活率（\%） & 97.92 & 98.34 & $+0.420$ & $[+0.087,+0.753]$ & $0.064$ \\
+优化组合（种） & 26.50 & 21.35 & $-5.150$ & $[-6.279,-4.021]$ & $<0.001$ \\
+返回依赖深度（层） & 1.1185 & 2.7634 & $+1.645$ & $[+1.620,+1.670]$ & $<0.001$ \\
+\bottomrule
+\end{tabular*}\par}
+\explain{输入和常量深度为 0，赋值取右端最大深度加 1，返回表达式取当前操作数的最大深度。先逐种子求差，再取均值并舍入。激活率差值及区间单位为百分点。区间按配对 $t$ 分布逐项计算\citekey{2}，双侧检验对 4 组对比、每组 5 个指标共 20 项进行 Holm 校正。完整数据见 \fpath{extension/data/contrasts.csv}。}
+
+\lead{\emphline{结论}\quad 在本次对照中，D 组在正式实验的 8 轮中均检出 M4。在扩展实验中，D 组的返回依赖链更长，C 组的优化组合更多。激活率差值虽为正，校正后 $p=0.064$，未达到 5\% 显著性水平。}
+
+\blocktitle{结果的适用范围}
+D 组的设计参考了预实验，正式实验沿用了相同的六个人工缺陷。扩展实验更换种子后，复核了正常版的语义和输入特征，未重新测量缺陷检出率。两侧使用同一解释器也可能掩盖共同错误。这些结果无法估计真实编译器中的漏洞数量或检出概率。
+
+\subtitle{参考资料}{}
+{\smallfont
+\hypertarget{ref1}{[1]}\enspace Andrew Myers. \href{https://www.cs.cornell.edu/courses/cs4120/2026sp/notes.html?id=redund_elim}{Redundancy Elimination}. Cornell CS 4120, Spring 2026.\par
+\hypertarget{ref2}{[2]}\enspace NIST/SEMATECH. \href{https://www.itl.nist.gov/div898/handbook/prc/section3/prc312.htm}{Confidence intervals for differences between means}. \S\,7.3.1.2.\par}
+\label{endpage}
+\end{document}

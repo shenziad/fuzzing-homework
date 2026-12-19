@@ -1,10 +1,16 @@
-# 中间代码优化的模糊测试
+# 三地址码优化器的模糊测试
 
-这是一个独立运行的编译原理课程实验。测试对象为自编的直线三地址码优化器。主程序只依赖 Python 标准库，归档运行环境使用 Python 3.12.3。
+## 计算机安全课程作业
 
-**[阅读 Stage 1–11 整合报告（16 页 PDF）](extension/report.pdf)** · [13 张实验图表](extension/figures/) · [扩展实验复现说明](extension/README.md)
+**[实验报告（5 页 PDF）](submission/report.pdf)** · [两人分工与个人贡献（1 页 PDF）](submission/contributions.pdf) · [LaTeX 源码、附件索引与复核说明](submission/README.md)
 
-本项目研究一个问题。当优化器的行覆盖和分支覆盖都达到 100% 后，继续生成程序还能观察到哪些变化？
+本项目用自编的直线三地址码优化器，检验程序优化前后的返回值是否一致。四种输入生成方法各完成 8 轮正式实验。语法组和优化感知组每轮的行与条件出口覆盖率均达 100%，其中语法组在 2 轮中检出人工植入的 M4 错误，优化感知组在 8 轮中全部检出。两次语法组检出都发生在全覆盖之后，详见报告第 4 页的逐轮对照图。
+
+报告和分工表位于 `submission/`。项目源码、输入和实验归档保留在下列原始目录。主程序只依赖 Python 标准库，归档运行环境使用 Python 3.12.3。
+
+## 实验归档与补充材料
+
+[Stage 1–11 整合记录（16 页，历史资料）](extension/report.pdf) · [13 张实验图表](extension/figures/) · [扩展实验复现说明](extension/README.md)
 
 | 实验 | 内容 | 数据 |
 | --- | --- | --- |
@@ -69,8 +75,8 @@ python3 -m lab.audit rerun/pilot rerun/full
 - 正式实验中 `size.csv` 按赋值条数统计，`differing` 为至少区别一个缺陷版的合法程序数。`kinds.csv` 分开统计返回值差异与非法输出，未命中的组合省略。`prefix.csv` 为事后等时、等次数前缀和仅比较数值的敏感性分析。等时前缀仅计已完成的程序。`rule_rates.csv` 为逐轮规则触发率的均值和波动。
 - D 对 M4 的检出由 2/8 轮（C）增至 8/8 轮。只看返回值差异时 D 的 M5 全部被排除。请勿把人工缺陷的检出率理解为发现真实编译器缺陷的概率。
 
-## Stage 1–6 报告与图表
+## Stage 1–6 历史报告与图表
 
-报告已随项目提供。若要重排本次归档，运行 `python3 docs/report.py`。仅排版需要 ReportLab 4.4.9、Poppler 的 pdftoppm 以及 Linux 下的 Droid Sans Fallback 和 DejaVu 字体。排版脚本读取归档表格，包含为本次固定种子撰写的分析文字与表格，不能直接当作任意新实验的自动报告。五张图都提供 PNG 和矢量 PDF。
+7 页的阶段报告已随项目归档。若要重排这份历史报告，运行 `python3 docs/report.py`。仅排版需要 ReportLab 4.4.9、Poppler 的 pdftoppm 以及 Linux 下的 Droid Sans Fallback 和 DejaVu 字体。排版脚本读取归档表格，包含为本次固定种子撰写的分析文字与表格，不能直接当作任意新实验的自动报告。五张图都提供 PNG 和矢量 PDF。
 
 理论背景参见 Cornell CS 4120 的 [数据流分析讲义](https://www.cs.cornell.edu/courses/cs4120/2026sp/notes/) 和 [冗余消除讲义](https://www.cs.cornell.edu/courses/cs4120/2026sp/notes.html?id=redund_elim)。文法、实验参数、测试程序、植入缺陷、图表与结果均来自本项目。

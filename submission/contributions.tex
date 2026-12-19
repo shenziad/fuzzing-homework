@@ -1,0 +1,46 @@
+% !TeX program = xelatex
+\documentclass[UTF8,fontset=fandol,a4paper,zihao=-4]{ctexart}
+\usepackage{course}
+\hypersetup{pdftitle={三地址码优化器的模糊测试 · 小组分工与个人贡献}}
+\renewcommand{\kind}{小组分工与个人贡献}
+\begin{document}
+\pagehead{小组分工与个人贡献}{小组分工与个人贡献}
+{\sffamily\fontsize{13}{18}\selectfont\color{mute}三地址码优化器的模糊测试\par}
+\lead{洪正扬和杨舒共同完成全部实验环节。个人贡献按整个项目的工作量计算，两人各占 50\%。}
+
+\blocktitle{个人贡献}
+{\tabfont\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}L{23mm}Y r@{}}
+\toprule
+成员 & 参与环节与个人职责 & 总贡献比例 \\
+\midrule
+洪正扬 & 与杨舒共同负责第 1 至 7 项，涵盖选题、实验、分析与报告。 & 50\% \\
+杨舒 & 与洪正扬共同负责第 1 至 7 项，涵盖选题、实验、分析与报告。 & 50\% \\
+\bottomrule
+\end{tabularx}\par}
+
+\blocktitle{共同负责的任务与成果}
+{\tabfont\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\linewidth}{@{}L{26mm}Y L{48mm}@{}}
+\toprule
+环节 & 洪正扬、杨舒共同完成的工作 & 可核对的项目材料 \\
+\midrule
+1\enspace 目标与规范 & 选定直线三地址码优化器，约定变量读写、32 位回绕和返回值语义，明确合法输入的边界。
+& \fpath{docs/specification.md}\par \fpath{lab/ir.py}\\[6pt]
+2\enspace 实现与判定 & 实现六类优化、六个单独植入错误的教学版和判定逻辑，区分输出非法与返回值不同。
+& \fpath{lab/optimizer.py}\par \fpath{lab/versions.py}\par \fpath{lab/oracle.py}\\[6pt]
+3\enspace 预实验 & 准备手写程序，对比随机、变异和语法三种基线，分析合法率及未检出的教学版本，设计优化感知组。
+& \fpath{examples/}\par \fpath{lab/generators.py}\par \fpath{lab/aware.py}\\[6pt]
+4\enspace 正式对照 & 确定种子、尝试预算和运行顺序，记录四组各 8 轮结果，统计各组覆盖率、检出率和时间成本。
+& \fpath{lab/run.py}\par \fpath{results/full/trials.csv}\par \fpath{results/full/prefix.csv}\\[6pt]
+5\enspace 修复与回归 & 核对 M4 中间值，修复旧表达式的失效条件，回放归档并保留六个回归程序。
+& \fpath{docs/M4.patch}\par \fpath{results/repair.json}\par \fpath{tests/regression/}\\[6pt]
+6\enspace 扩展分析 & 统计全覆盖后的新增组合，比较不同预算下的输入特征，按种子计算配对差值并核对多重检验结果。
+& \fpath{extension/archive.py}\par \fpath{extension/data/}\par \fpath{extension/audit.py}\\[6pt]
+7\enspace 报告与附件 & 整理实验过程、汇总表和图表，说明结论边界，汇集源码、配置、记录和复核说明。
+& \fpath{README.md}\par \fpath{docs/figures/}\par \fpath{extension/figures/}\\
+\bottomrule
+\end{tabularx}\par}
+\explain{材料路径均相对于项目根目录。报告与分工表的 LaTeX 源码位于 \fpath{submission/}。}
+\label{endpage}
+\end{document}

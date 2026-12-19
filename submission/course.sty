@@ -1,0 +1,50 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{course}[2026/12/20 Computer security coursework]
+\RequirePackage[a4paper,margin=21mm,top=23mm,bottom=22mm,headheight=24pt,headsep=7mm,footskip=11mm]{geometry}
+\RequirePackage{amsmath,booktabs,array,tabularx,xcolor,tikz,fancyhdr}
+\RequirePackage[unicode,bookmarksopen,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{162F42}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{warm}{HTML}{AB491C}
+\definecolor{mute}{HTML}{455F71}
+\definecolor{edge}{HTML}{BFCFD3}
+\definecolor{wash}{HTML}{EAF5F2}
+\definecolor{soft}{HTML}{F1F5F7}
+\hypersetup{pdfauthor={洪正扬、杨舒},linkcolor=teal,urlcolor=teal,
+  pdfsubject={计算机安全课程小组作业},pdfkeywords={Fuzzing, 三地址码, 语义保持性}}
+\newcommand{\running}{}
+\newcommand{\kind}{实验报告}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\fontsize{9}{12}\selectfont\color{teal}\bfseries 计算机安全\enspace / \enspace FUZZING}
+\fancyhead[R]{\sffamily\fontsize{9}{12}\selectfont\color{mute}\running}
+\fancyfoot[L]{\sffamily\fontsize{9}{12}\selectfont\color{mute}三地址码优化器的模糊测试\quad\textcolor{teal}{/}\quad\kind}
+\fancyfoot[R]{\sffamily\fontsize{9}{12}\selectfont\color{ink}\bfseries \thepage\enspace / \enspace\pageref*{endpage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{edge}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\pagehead}[2]{%
+  \renewcommand{\running}{#1}\pdfbookmark[1]{#1}{page\thepage}%
+  {\raggedright\sffamily\bfseries\fontsize{22}{29}\selectfont\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\blocktitle}[1]{\par\addvspace{10pt}\noindent
+  {\sffamily\bfseries\fontsize{13.5}{18.5}\selectfont\color{teal}#1\par}\nobreak\vspace{1pt}}
+\newcommand{\emphline}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\lead}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+  \noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \fontsize{10.8}{17.3}\selectfont\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\explain}[1]{\par{\smallfont\color{mute}#1\par}}
+\newcommand{\smallfont}{\fontsize{9.4}{14.2}\selectfont}
+\newcommand{\tabfont}{\sffamily\fontsize{10.2}{14.8}\selectfont}
+\newcommand{\subtitle}[2]{\par\addvspace{6pt}{\sffamily\fontsize{10}{14}\selectfont
+   \textcolor{teal}{\bfseries #1}\quad\textcolor{ink}{#2}\par}\nobreak}
+\newcommand{\citekey}[1]{\textsuperscript{\hyperlink{ref#1}{[#1]}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\fpath}[1]{\texttt{\detokenize{#1}}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\linespread{1.12}
+\AtBeginDocument{\color{ink}\fontsize{11}{17.5}\selectfont
+   \setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+   \setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.18}
+   \setlength{\aboverulesep}{2.4pt}\setlength{\belowrulesep}{2.4pt}
+   \setlength{\heavyrulewidth}{.7pt}\setlength{\lightrulewidth}{.35pt}%
+   \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}%
+   \raggedbottom}

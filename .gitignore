@@ -7,3 +7,10 @@ __pycache__/
 /rerun11/
 /verify-data/
 /smoke/
+/submission/*.aux
+/submission/*.log
+/submission/*.out
+/submission/*.xdv
+/submission/*.synctex.gz
+/submission/*.fls
+/submission/*.fdb_latexmk
